@@ -30,7 +30,7 @@ builder.Services.AddControllers();
 
 builder.Services.AddDbContext<DataContext>(options =>
 {
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DbOnline"));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DbServer"));
 });
 
 builder.Services.AddAuthentication("Bearer").AddJwtBearer(options =>
@@ -68,11 +68,11 @@ builder.Services.AddSwaggerGen();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
+//if (app.Environment.IsDevelopment())
+//{
     app.UseSwagger();
     app.UseSwaggerUI();
-}
+//}
 
 app.UseHttpsRedirection();
 
