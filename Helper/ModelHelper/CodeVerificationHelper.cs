@@ -4,5 +4,6 @@
     {
         public String? Email {  get; set; }
         public String? Code {  get; set; }
+        public bool Forgot_password {  get; set; }
     }
 }

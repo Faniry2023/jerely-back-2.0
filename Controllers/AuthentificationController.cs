@@ -244,23 +244,65 @@ namespace Jerely_api.Controllers
             var login_in_bd = await dataContext.Login.FirstOrDefaultAsync(e => e.Email!.Equals(model.Email));
             if(login_in_bd is null)
             {
-                LoginModel login = new()
+                if (model.New_account)
                 {
-                    Email = model.Email,
-                    Mdp = null,
-                    Role = 'c',
-                    Fournisseur_auth = "email"
-                };
+                    LoginModel login = new()
+                    {
+                        Email = model.Email,
+                        Mdp = EncryptionPasswordHelper.HashPassword(model.Mdp!),
+                        Role = 'c',
+                        Fournisseur_auth = "email"
+                    };
 
-                await dataContext.Login.AddAsync(login);
+                    await dataContext.Login.AddAsync(login);
 
-                await dataContext.SaveChangesAsync();
-
-                login_in_bd = login;
+                    await dataContext.SaveChangesAsync();
+                    login_in_bd = login;
+                }
+                else
+                {
+                    return Problem(
+                        statusCode: StatusCodes.Status401Unauthorized,
+                        title: "Email invalide",
+                        detail: "Aucun compte ne correspond à cette email."
+                    );
+                }
+            }
+            else
+            {
+                if (model.New_account)
+                {
+                    return Problem(
+                        statusCode: StatusCodes.Status409Conflict,
+                        title: "Email déjà utilisé",
+                        detail: "Un compte existe déjà avec cet email. Veuillez vous connecter."
+                    );
+                }
+                else
+                {
+                    if(login_in_bd.Mdp == null)
+                    {
+                        return Problem(
+                            statusCode: StatusCodes.Status401Unauthorized,
+                            title: "Authentification invalide",
+                            detail: "Veillez vous connecter avec le bonton \"continuer avec google\""
+                        );
+                    }
+                    else
+                    {
+                        if (!EncryptionPasswordHelper.VerifyPassword(model.Mdp!, login_in_bd.Mdp!))
+                        {
+                            return Problem(
+                                statusCode: StatusCodes.Status401Unauthorized,
+                                title: "Mot de passe invalide",
+                                detail: "Mot de passe incorrecte."
+                            );
+                        }
+                    }
+                }
             }
             try
             {
-                
                 var code_verification = RandomNumberGenerator.GetInt32(0, 1_000_000).ToString("D6");
 
                 var old_code = dataContext.CodeVerification.Where(c => c.Email.Equals(login_in_bd.Email));
@@ -277,7 +319,7 @@ namespace Jerely_api.Controllers
                 await dataContext.SaveChangesAsync();
 
                 var smtpEmailService = new SmtpEmailService();
-                await smtpEmailService.SendVerificationCodeAsync(login_in_bd.Email, "Vérification de votre compte", code_verification);
+                await smtpEmailService.SendVerificationCodeAsync(login_in_bd!.Email!, "Vérification de votre compte", code_verification);
 
                 return Ok(true);
             }
@@ -376,15 +418,19 @@ namespace Jerely_api.Controllers
                         detail: "Email non trouvée"
                     );
             }
-            var token = jwtHelper.GenerateToken(login.Id, login.Email);
-            //int day = (model.Se_souvenir) ? 7 : 1;
-            Response.Cookies.Append("jwtToken", token, new CookieOptions
+            if (!model.Forgot_password)
             {
-                HttpOnly = true,
-                Secure = true,
-                SameSite = SameSiteMode.None,
-                Expires = DateTime.UtcNow.AddDays(7)
-            });
+                var token = jwtHelper.GenerateToken(login.Id, login.Email);
+                //int day = (model.Se_souvenir) ? 7 : 1;
+                Response.Cookies.Append("jwtToken", token, new CookieOptions
+                {
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.None,
+                    Expires = DateTime.UtcNow.AddDays(7)
+                });
+            }
+            
 
             return Ok(login);
         }
@@ -417,6 +463,41 @@ namespace Jerely_api.Controllers
                     );
 
             return Ok(login);
+        }
+
+        [HttpPatch("api/forgot/password")]
+        public async Task<IActionResult> ForgotPassword([FromBody]LoginHelper model)
+        {
+            if (model == null)
+            {
+                return Problem(
+                    statusCode: StatusCodes.Status400BadRequest,
+                    title: "Requete invalide",
+                    detail: "La requête est invalide ou manquant"
+                );
+            }
+            if (dataContext?.Login is null)
+            {
+                return Problem(
+                        statusCode: StatusCodes.Status500InternalServerError,
+                        title: "Erreur serveur",
+                        detail: "Le context de données est introuvable"
+                );
+            }
+            var login_in_bd = await dataContext.Login.FirstOrDefaultAsync(e => e.Email!.Equals(model.Email));
+            if(login_in_bd == null)
+            {
+                return Problem(
+                        statusCode: StatusCodes.Status401Unauthorized,
+                        title: "Email invalide",
+                        detail: "Aucun compte ne correspond à cette email."
+                    );
+            }
+            login_in_bd.Mdp = EncryptionPasswordHelper.HashPassword(model.Mdp!);
+
+            await dataContext.SaveChangesAsync();
+
+            return Ok(true);
         }
 
 

@@ -8,9 +8,9 @@ namespace Jerely_api.Services
         public async Task SendEmailAsync(string recipientAddress, string subject, string htmlBody)
         {
             // Configuration de l'adresse email de l'expéditeur et du mot de passe des applications
-            var fromAddress = new MailAddress("exemple@gmail.com", "Jerely - equipe");
+            var fromAddress = new MailAddress("Samikah23@gmail.com", "Jerely - equipe");
             var toAddress = new MailAddress(recipientAddress);
-            const string fromPassword = "";
+            const string fromPassword = "nbcrpszebrwzrmno";
 
             using var smtp = new SmtpClient
             {

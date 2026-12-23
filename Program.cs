@@ -12,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<JwtHelper>();
 builder.Services.AddSingleton<EmailService>();
+builder.Services.AddSingleton<R2StorageService>();
 
 
 builder.Services.AddCors(options =>
