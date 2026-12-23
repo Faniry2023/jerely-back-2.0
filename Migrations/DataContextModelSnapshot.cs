@@ -71,42 +71,140 @@ namespace Jerely_api.Migrations
                     b.ToTable("Login");
                 });
 
-            modelBuilder.Entity("Jerely_api.Models.PlateformeModel", b =>
+            modelBuilder.Entity("Jerely_api.Models.PlateformConfigurationModel", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("uniqueidentifier")
+                        .HasAnnotation("Relational:JsonPropertyName", "id");
 
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Background")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "background");
 
-                    b.Property<string>("Icon")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Currency")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "currency");
 
-                    b.Property<string>("Id_login")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Favicon")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "favicon");
+
+                    b.Property<string>("Id_plateform")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "id_plateform");
 
                     b.Property<string>("Logo")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "logo");
 
-                    b.Property<string>("Nom_plateforme")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Primary_color")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "primary_color");
 
-                    b.Property<string>("Second_logo")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Secondary_color")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "secondary_color");
 
-                    b.Property<string>("Slogon")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<bool>("Theme")
+                        .HasColumnType("bit")
+                        .HasAnnotation("Relational:JsonPropertyName", "theme");
 
-                    b.Property<string>("Sous_nom_plateforme")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Timezone")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "timezone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PlateformeConfiguration");
+                });
+
+            modelBuilder.Entity("Jerely_api.Models.PlateformModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasAnnotation("Relational:JsonPropertyName", "id");
+
+                    b.Property<string>("Code")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "code");
+
+                    b.Property<string>("Compagny_name")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "compagny_name");
+
+                    b.Property<DateTime>("Created_at")
+                        .HasColumnType("datetime2")
+                        .HasAnnotation("Relational:JsonPropertyName", "created_at");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "description");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "email");
+
+                    b.Property<string>("Id_client")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "id_client");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "name");
+
+                    b.Property<string>("Pl_type")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "pl_type");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)")
+                        .HasAnnotation("Relational:JsonPropertyName", "slug");
+
+                    b.Property<bool>("Statut")
+                        .HasColumnType("bit")
+                        .HasAnnotation("Relational:JsonPropertyName", "statut");
+
+                    b.Property<DateTime>("Update_at")
+                        .HasColumnType("datetime2")
+                        .HasAnnotation("Relational:JsonPropertyName", "update_at");
 
                     b.HasKey("Id");
 
                     b.ToTable("Plateforme");
                 });
 
-            modelBuilder.Entity("Jerely_api.Models.UtilisateurModel", b =>
+            modelBuilder.Entity("Jerely_api.Models.ProductConfigurationModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Add_number_product")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Id_plateforme")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Is_photo")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Mode_paiemnt")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Nombre_photo")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ProductConfiguration");
+                });
+
+            modelBuilder.Entity("Jerely_api.Models.UtilisateurConfigurationModel", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -115,18 +213,18 @@ namespace Jerely_api.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Id_login")
+                    b.Property<string>("Id_plateform")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Id_plateforme")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<bool>("Is_photo")
+                        .HasColumnType("bit");
 
-                    b.Property<string>("Photo")
+                    b.Property<string>("Type_user")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Utilisateur");
+                    b.ToTable("UtilisateurConfiguration");
                 });
 #pragma warning restore 612, 618
         }

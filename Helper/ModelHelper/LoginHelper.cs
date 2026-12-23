@@ -9,5 +9,6 @@
         public String? Role { get; set; }
         public bool Se_souvenir { get; set; }
         public String? Fournisseur_auth { get; set; }
+        public bool New_account {  get; set; }
     }
 }
