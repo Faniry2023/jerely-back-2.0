@@ -191,7 +191,6 @@ namespace Jerely_api.Controllers
                     {
                         var smtpEmailService = new SmtpEmailService();
                         await smtpEmailService.CreationNewAccount(login_in_bd.Email, "Creation compte jerely",googleAuthInfoHelper.Name);
-                        return Ok(true);
                     }
                     catch (Exception ex)
                     {
