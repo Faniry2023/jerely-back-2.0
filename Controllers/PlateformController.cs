@@ -559,6 +559,23 @@ namespace Jerely_api.Controllers
             return Ok(returnData);
 
         }
+        [HttpGet("api/verify/pl")]
+        public async Task<IActionResult> VerifPl()
+        {
+            if (dataContext?.Plateforme is null || dataContext?.PlateformeConfiguration is null
+                || dataContext?.UtilisateurConfiguration is null || dataContext?.ProductConfiguration is null
+                || dataContext.Login is null)
+            {
+                return Problem(
+                        statusCode: StatusCodes.Status500InternalServerError,
+                        title: "Erreur serveur",
+                        detail: "Le context de données est introuvable"
+                );
+            }
+            var is_have_pl = await dataContext.Plateforme.AnyAsync(pl => pl.Id_client!.Equals(GetUserId()));
+            return Ok(is_have_pl);
+        }
+
         private String GetUserId()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
