@@ -30,7 +30,7 @@ builder.Services.AddControllers();
 
 builder.Services.AddDbContext<DataContext>(options =>
 {
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DbServer"));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DbOnline"));
 });
 
 builder.Services.AddAuthentication("Bearer").AddJwtBearer(options =>

@@ -5,6 +5,7 @@ using Jerely_api.Models;
 using Jerely_api.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 using System.Threading.Tasks;
 
 namespace Jerely_api.Controllers
@@ -101,6 +102,15 @@ namespace Jerely_api.Controllers
                 UtilisateurConfiguration = user_helper
             };
             return Ok(allDataPlModel);
+        }
+
+        
+        private String GetUserId()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (Guid.TryParse(userId, out Guid id))
+                return id.ToString().ToUpper();
+            return null;
         }
     }
 }
