@@ -6,9 +6,13 @@ namespace Jerely_api.Models
 {
     public class AllDataPlModel
     {
+        [JsonPropertyName("plateforme")]
         public PlateformModel? Plateforme { get; set; }
+        [JsonPropertyName("plateformeConfiguration")]
         public PlateformConfigurationModel? PlateformeConfiguration { get; set; }
+        [JsonPropertyName("utilisateurConfiguration")]
         public UtilisateurConfigurationHelper? UtilisateurConfiguration { get; set; }
+        [JsonPropertyName("productConfiguration")]
         public ProductConfigurationHelper? ProductConfiguration {  get; set; }
     }
 }
